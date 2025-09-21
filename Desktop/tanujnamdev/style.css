@@ -1,0 +1,407 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f4f8; /* Softer background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.chatbot-main-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    border-radius: 0;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background-color: #e6f7ff; /* Lighter blue/cyan for a calming effect */
+    border-right: 1px solid #cceeff;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #cceeff;
+}
+
+.sidebar-header img {
+    height: 45px;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 1.6em;
+    color: #004d66;
+}
+
+.new-chat-btn {
+    background-color: #17a2b8; /* Calming blue */
+    color: white;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.new-chat-btn:hover {
+    background-color: #138496;
+}
+
+.search-chats input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #b3e0ff;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.chat-history h4 {
+    color: #444;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+.chat-history ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.chat-history li {
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    transition: background-color 0.2s;
+    font-size: 0.9em;
+    color: #333;
+}
+
+.chat-history li:hover {
+    background-color: #cceeff;
+}
+
+/* Chat area */
+.chatbot-container {
+    flex-grow: 1;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+.chatbot-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    border-bottom: 1px solid #e0e0e0;
+    background-color: #fcfcfc;
+}
+
+.chatbot-topbar .title {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #004d66;
+}
+
+.chatbot-topbar .actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.chatbot-topbar .actions .lang-select,
+.chatbot-topbar .actions .user-avatar {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.chatbot-topbar .actions .user-avatar {
+    background-color: #17a2b8;
+    color: white;
+    font-weight: 500;
+}
+
+.chatbot-welcome-screen {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background-color: #f0f4f8;
+}
+
+.chatbot-welcome-screen h3 {
+    font-size: 1.8em;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.action-cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.action-card {
+    background-color: #e0f7fa;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.action-card img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+}
+
+.action-card small {
+    font-size: 0.8em;
+    color: #666;
+}
+
+/* Chat messages */
+.chatbot-messages-active {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: #f0f4f8;
+}
+
+.message {
+    max-width: 75%;
+    width: fit-content;
+    padding: 12px 18px;
+    border-radius: 18px;
+    line-height: 1.5;
+    font-size: 0.95em;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.user-message {
+    background-color: #17a2b8; /* Calming blue */
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+}
+
+.bot-message {
+    background-color: #e9e9e9;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+
+.image-preview {
+    max-width: 220px;
+    height: auto;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* Input area */
+.chatbot-input-area {
+    background-color: #ffffff;
+    border-top: 1px solid #e0e0e0;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#userInput {
+    flex-grow: 1;
+    border: 1px solid #e0e0e0;
+    background-color: #f7f7f7;
+    border-radius: 25px;
+    padding: 12px 20px;
+    font-size: 1em;
+    outline: none;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+#userInput:focus {
+    background-color: #fff;
+    border-color: #17a2b8;
+}
+
+.control-btn {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s ease-in-out;
+}
+
+.control-btn:hover {
+    transform: scale(1.1);
+}
+
+#sendButton {
+    background-color: #17a2b8;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#sendButton svg {
+    fill: white;
+    width: 28px;
+    height: 28px;
+}
+
+#cameraButton svg {
+    fill: #666;
+    width: 28px;
+    height: 28px;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 8px;
+    margin-right: 10px;
+}
+
+.quick-action-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #e0f7fa;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.quick-action-btn:hover {
+    background-color: #cceeff;
+    transform: translateY(-2px);
+}
+
+.quick-action-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+#micButton {
+    color: #17a2b8;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    padding: 0;
+    margin: 0;
+    transition: color 0.2s ease-in-out;
+}
+
+#micButton:hover {
+    color: #138496;
+}
+
+/* Speaker button styling */
+.speaker-btn {
+    background: none;
+    border: none;
+    color: #17a2b8;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 1.2rem;
+    padding: 5px;
+    vertical-align: middle;
+    transition: color 0.2s;
+}
+
+.speaker-btn:hover {
+    color: #138496;
+}
+
+/* Align speaker button next to the bot message text */
+.bot-message-wrapper {
+    display: flex;
+    align-items: center;
+    max-width: 75%;
+    align-self: flex-start;
+    padding: 0;
+}
+
+.bot-message-wrapper .message {
+    margin: 0;
+    padding-right: 5px;
+}
+
+/* Update the image URLs for the new action cards */
+.action-card[data-action="meditation"] img,
+.quick-action-btn[data-action="meditation"] img {
+    content: url('https://i.imgur.com/vHq6Z7k.png');
+}
+
+.action-card[data-action="brain_teaser"] img,
+.quick-action-btn[data-action="brain_teaser"] img {
+    content: url('https://i.imgur.com/k6lP0Wn.png');
+}
+
+.action-card[data-action="short_story"] img,
+.quick-action-btn[data-action="short_story"] img {
+    content: url('https://i.imgur.com/L1iF1Tf.png');
+}
+
+.action-card[data-action="affirmation"] img,
+.quick-action-btn[data-action="affirmation"] img {
+    content: url('https://i.imgur.com/G3j9WlV.png');
+}

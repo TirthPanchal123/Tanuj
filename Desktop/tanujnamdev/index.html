@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroVibe - Mental Wellness Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="chatbot-main-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="https://i.imgur.com/gK9R7Nq.png" alt="NeuroVibe Logo">
+                <h2>NeuroVibe</h2>
+            </div>
+            <button class="new-chat-btn" id="newChatBtn">
+                <i class="fas fa-plus"></i> New Chat
+            </button>
+            <div class="search-chats">
+                <input type="text" placeholder="Search chats...">
+            </div>
+            <div class="chat-history">
+                <h4>Today</h4>
+                <ul id="chatHistoryList">
+                    <li>Meditation Guide</li>
+                    <li>Stress Relief</li>
+                    <li>Brain Teaser</li>
+                    <li>Short Story</li>
+                    <li>Daily Affirmation</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chatbot-container">
+            <div class="chatbot-topbar">
+                <div class="title">NeuroVibe - Mental Wellness Chatbot</div>
+                <div class="actions">
+                    <select class="lang-select" id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="gu">ગુજરાતી</option>
+                    </select>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                        721302
+                    </div>
+                </div>
+            </div>
+
+            <div class="chatbot-welcome-screen" id="welcomeScreen">
+                <h3>નમસ્તે! હું તમારા મન અને મગજની સુખાકારીમાં કઈ રીતે મદદ કરી શકું?</h3>
+                <div class="action-cards-container">
+                    <div class="action-card" data-action="meditation">
+                        <img src="meditation.png" alt="Meditation Icon">
+                        <h4>Meditation & Calmness</h4>
+                        <small>ધ્યાન અને શાંતિ</small>
+                    </div>
+                    <div class="action-card" data-action="brain_teaser">
+                        <img src="brain-teaser.png" alt="Brain Teaser Icon">
+                        <h4>Brain Teaser & Fun</h4>
+                        <small>મગજની કસરત અને મજા</small>
+                    </div>
+                    <div class="action-card" data-action="short_story">
+                        <img src="short-story.png" alt="Story Icon">
+                        <h4>Short Story & Wisdom</h4>
+                        <small>નાની વાર્તા અને જ્ઞાન</small>
+                    </div>
+                    <div class="action-card" data-action="affirmation">
+                        <img src="affirmation.png" alt="Affirmation Icon">
+                        <h4>Daily Affirmation</h4>
+                        <small>રોજિંદી સકારાત્મકતા</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chatbot-messages-active" id="chatbox" style="display: none;">
+            </div>
+
+            <div class="chatbot-input-area">
+                <div class="quick-actions" id="quickActions">
+                    <button class="quick-action-btn" data-action="meditation" title="Meditation & Calmness">
+                        <img src="meditation.png" alt="Meditation Icon">
+                    </button>
+                    <button class="quick-action-btn" data-action="brain_teaser" title="Brain Teaser & Fun">
+                        <img src="brain-teaser.png" alt="Brain Teaser Icon">
+                    </button>
+                    <button class="quick-action-btn" data-action="short_story" title="Short Story & Wisdom">
+                        <img src="short-story.png" alt="Story Icon">
+                    </button>
+                    <button class="quick-action-btn" data-action="affirmation" title="Daily Affirmation">
+                        <img src="affirmation.png" alt="Affirmation Icon">
+                    </button>
+                </div>
+                
+                <input type="text" id="userInput" placeholder="Type your message...">
+                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                
+                <button id="micButton" class="control-btn" title="Speak to chat">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                
+                <button id="cameraButton" class="control-btn" title="Image Upload">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#666" width="28px" height="28px"><path d="M20 5h-3.17L15 3H9L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-8 13c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg>
+                </button>
+                
+                <button id="sendButton" class="control-btn" title="Send Message">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="28px" height="28px"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
